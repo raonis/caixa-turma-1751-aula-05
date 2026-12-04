@@ -28,6 +28,12 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
+        <!-- Expõe /actuator/health, usado no smoke test da pipeline -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
         <!-- Inclui JUnit 5 (org.junit.jupiter.api.*), Mockito e AssertJ -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
