@@ -6,7 +6,7 @@ on:
   pull_request:
 
 env:
-  IMAGEM: ${{ secrets.DOCKERHUB_USER }}/hello-spring
+  IMAGEM: hello-spring
 
 jobs:
   build-test-push:
@@ -24,7 +24,7 @@ jobs:
         run: mvn -B verify
 
       - name: Build da imagem
-        run: docker build -t $IMAGEM:${{ github.sha }} -t $IMAGEM:latest .
+        run: docker build -t $IMAGEM:${{ github.sha }} .
 
       - name: Smoke test - a aplicação sobe e responde?
         run: |
@@ -45,4 +45,9 @@ jobs:
 
       - name: Push
         if: github.ref == 'refs/heads/main'
-        run: docker push --all-tags $IMAGEM
+        env:
+          DESTINO: ${{ secrets.DOCKERHUB_USER }}/hello-spring
+        run: |
+          docker tag $IMAGEM:${{ github.sha }} $DESTINO:${{ github.sha }}
+          docker tag $IMAGEM:${{ github.sha }} $DESTINO:latest
+          docker push --all-tags $DESTINO
